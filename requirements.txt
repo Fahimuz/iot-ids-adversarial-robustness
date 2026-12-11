@@ -1,0 +1,10 @@
+# Versions used in the original analysis (Python 3.11.9)
+numpy==2.1.3
+pandas==3.0.1
+scipy==1.17.1
+scikit-learn==1.8.0
+torch==2.11.0
+statsmodels==0.15.0
+matplotlib==3.10.8
+pillow
+python-docx

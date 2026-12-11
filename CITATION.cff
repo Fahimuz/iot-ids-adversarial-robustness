@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Protocol-Constrained Adversarial Robustness, Unseen-Attack Generalization, and Risk-Controlled Abstention for Lightweight IoT Intrusion Detection"
+authors:
+  - name: "Fahimuzzaman"
+    affiliation: "Minnesota State University, Mankato"
+  - family-names: "Nahiduzzaman"
+    given-names: "FNU"
+    affiliation: "University of Minnesota, Twin Cities"
+year: 2026
+repository-code: "https://github.com/Fahimuz/iot-ids-adversarial-robustness"
+license: MIT
+keywords: [IoT, intrusion detection, adversarial robustness, CICIoT2023, selective classification, edge computing]
