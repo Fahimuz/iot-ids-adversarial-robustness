@@ -1,0 +1,23 @@
+[sens s3     27s] random_split_dup_retained LR recall=0.7569 fpr=0.0101 F1=0.8311 AUROC=0.9337
+[sens s3     39s] random_split_dup_retained DT recall=0.8415 fpr=0.0092 F1=0.8864 AUROC=0.9669
+[sens s3    156s] random_split_dup_retained RF recall=0.8007 fpr=0.0071 F1=0.8605 AUROC=0.9626
+[sens s3    262s] random_split_dup_retained MLP recall=0.8240 fpr=0.0096 F1=0.8748 AUROC=0.9672
+[sens s3    283s] group_dup_retained LR recall=0.7430 fpr=0.0078 F1=0.8225 AUROC=0.9380
+[sens s3    296s] group_dup_retained DT recall=0.8231 fpr=0.0104 F1=0.8735 AUROC=0.9669
+[sens s3    402s] group_dup_retained RF recall=0.7920 fpr=0.0083 F1=0.8539 AUROC=0.9639
+[sens s3    504s] group_dup_retained MLP recall=0.8053 fpr=0.0072 F1=0.8629 AUROC=0.9700
+[sens s3    520s] group_dup_removed LR recall=0.7063 fpr=0.0082 F1=0.8043 AUROC=0.9258
+[sens s3    532s] group_dup_removed DT recall=0.7753 fpr=0.0056 F1=0.8487 AUROC=0.9587
+[sens s3    617s] group_dup_removed RF recall=0.7393 fpr=0.0062 F1=0.8258 AUROC=0.9553
+[sens s3    699s] group_dup_removed MLP recall=0.7770 fpr=0.0101 F1=0.8481 AUROC=0.9607
+[sens s3    709s] group_leak_panel LR recall=0.7595 fpr=0.0076 F1=0.8420 AUROC=0.9444
+[sens s3    720s] group_leak_panel DT recall=0.8215 fpr=0.0087 F1=0.8802 AUROC=0.9688
+[sens s3    813s] group_leak_panel RF recall=0.8110 fpr=0.0100 F1=0.8732 AUROC=0.9636
+[sens s3    913s] group_leak_panel MLP recall=0.7992 fpr=0.0093 F1=0.8660 AUROC=0.9668
+[sens s3    926s] group_log_scaling LR recall=0.7150 fpr=0.0048 F1=0.8155 AUROC=0.9358
+[sens s3   1013s] group_log_scaling MLP recall=0.8060 fpr=0.0090 F1=0.8704 AUROC=0.9696
+[sens s3   1283s] multiclass LR macroF1=0.4931 acc=0.7372
+[sens s3   1283s] multiclass DT macroF1=0.6404 acc=0.8060
+[sens s3   1283s] multiclass RF macroF1=0.5242 acc=0.7660
+[sens s3   1283s] multiclass MLP macroF1=0.6334 acc=0.8127
+[sens s3   1283s] saved

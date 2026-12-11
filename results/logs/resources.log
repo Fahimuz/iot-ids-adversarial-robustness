@@ -1,0 +1,7 @@
+baseline {'peak_rss': 297.5898}
+LR {'lat1_med': 0.1314, 'lat1_p95': 0.1606, 'lat128_med': 0.1686, 'lat128_p95': 0.2384, 'throughput_b1': 7610.3503, 'throughput_b128': 759193.3753, 'cpu_s_per_10k_batch': 0.0, 'cpu_s_per_10k_b1': 1.3906, 'peak_rss': 305.7344}
+DT {'lat1_med': 0.1722, 'lat1_p95': 0.2598, 'lat128_med': 0.2278, 'lat128_p95': 0.3514, 'throughput_b1': 5807.2009, 'throughput_b128': 561896.3932, 'cpu_s_per_10k_batch': 0.0156, 'cpu_s_per_10k_b1': 1.8125, 'peak_rss': 303.6289}
+RF {'lat1_med': 0.2061, 'lat1_p95': 0.2693, 'lat128_med': 2.1417, 'lat128_p95': 2.5369, 'throughput_b1': 4852.0136, 'throughput_b128': 59764.2116, 'cpu_s_per_10k_batch': 0.0625, 'cpu_s_per_10k_b1': 2.1406, 'lat_sklearn': 7.3366, 'lat_sklearn_p95': 8.0505, 'peak_rss': 306.4961}
+MLP {'lat1_med': 0.2574, 'lat1_p95': 0.3785, 'lat128_med': 0.3503, 'lat128_p95': 0.4815, 'throughput_b1': 3885.0038, 'throughput_b128': 365401.0878, 'cpu_s_per_10k_batch': 0.0156, 'cpu_s_per_10k_b1': 2.7188, 'peak_rss': 310.4102}
+MLP-FGSM {'lat1_med': 0.2568, 'lat1_p95': 0.346, 'lat128_med': 0.3366, 'lat128_p95': 0.4612, 'throughput_b1': 3894.081, 'throughput_b128': 380329.8155, 'cpu_s_per_10k_batch': 0.0, 'cpu_s_per_10k_b1': 2.6562, 'peak_rss': 310.4141}
+MLP-PSCA {'lat1_med': 0.2505, 'lat1_p95': 0.3324, 'lat128_med': 0.3376, 'lat128_p95': 0.4322, 'throughput_b1': 3991.2194, 'throughput_b128': 379146.9169, 'cpu_s_per_10k_batch': 0.0156, 'cpu_s_per_10k_b1': 2.6875, 'peak_rss': 310.6172}

@@ -1,0 +1,102 @@
+float32 threshold re-derivation verified against main logs
+LOFO thresholds verified against logs
+cohort done {'panel_exact_dup_rows': 107475, 'panel_dup_sets': 35077, 'mixed_label_sets': 246, 'mixed_label_rows': 3041, 'near_dup_rows': 252888, 'n': 1182371, 'cross_dropped': {0: 39968, 1: 39102, 2: 40157, 3: 39247, 4: 38841}, 'source_total': 46776700, 'source_dup_within': 18231258, 'source_nonfinite': 1040}
+bootstrap LR
+bootstrap DT
+bootstrap RF
+bootstrap MLP
+bootstrap MLP-FGSM
+bootstrap MLP-PSCA
+clean done
+          recall     fpr  specificity  macro_f1  bal_acc     mcc   auroc   auprc   brier     ece  cal_slope  cal_intercept
+LR        0.6843  0.0072       0.9928    0.7919   0.8385  0.6535  0.9244  0.9615  0.1034  0.0234     1.0105         0.1515
+DT        0.8163  0.0096       0.9904    0.8742   0.9033  0.7734  0.9606  0.9792  0.0728  0.0230     0.9674         0.2657
+RF        0.7712  0.0093       0.9907    0.8458   0.8809  0.7292  0.9558  0.9772  0.0806  0.0277     0.9912         0.2302
+MLP       0.7810  0.0101       0.9899    0.8517   0.8855  0.7379  0.9587  0.9797  0.0779  0.0233     0.9795         0.2282
+MLP-FGSM  0.7763  0.0103       0.9897    0.8486   0.8830  0.7331  0.9568  0.9787  0.0797  0.0234     0.9893         0.2057
+MLP-PSCA  0.7790  0.0102       0.9898    0.8503   0.8844  0.7358  0.9578  0.9792  0.0786  0.0225     0.9918         0.2070
+adversarial done
+MLP FGSM [0.25  0.576 0.812 0.912] PGD [0.269 0.703 0.867 1.   ] PSCA k8 [0.025, 0.065, 0.133, 0.283]
+MLP-FGSM FGSM [0.002 0.001 0.    0.   ] PGD [0.12  0.265 0.371 0.634] PSCA k8 [0.018, 0.048, 0.082, 0.193]
+MLP-PSCA FGSM [0.243 0.574 0.815 0.969] PGD [0.254 0.64  0.844 1.   ] PSCA k8 [0.02, 0.059, 0.117, 0.257]
+LR CS k8 [0.054, 0.123, 0.166, 0.252] transfer [0.042, 0.101, 0.135, 0.185]
+DT CS k8 [0.069, 0.08, 0.171, 0.181] transfer [0.05, 0.067, 0.216, 0.281]
+RF CS k8 [0.039, 0.049, 0.16, 0.354] transfer [0.026, 0.03, 0.11, 0.208]
+                                                                                      coef      se      lo      hi       p
+Intercept                                                                          -0.0157  0.0012 -0.0180 -0.0134  0.0000
+C(method, Treatment('PSCA'))[T.FGSM]                                                0.2839  0.0034  0.2771  0.2906  0.0000
+C(method, Treatment('PSCA'))[T.PGD]                                                 0.3240  0.0034  0.3173  0.3308  0.0000
+C(defense, Treatment('MLP'))[T.MLP-FGSM]                                            0.0051  0.0011  0.0028  0.0073  0.0000
+C(defense, Treatment('MLP'))[T.MLP-PSCA]                                           -0.0030  0.0010 -0.0049 -0.0011  0.0021
+C(method, Treatment('PSCA'))[T.FGSM]:C(defense, Treatment('MLP'))[T.MLP-FGSM]      -0.2714  0.0034 -0.2780 -0.2648  0.0000
+C(method, Treatment('PSCA'))[T.PGD]:C(defense, Treatment('MLP'))[T.MLP-FGSM]       -0.2260  0.0028 -0.2314 -0.2206  0.0000
+C(method, Treatment('PSCA'))[T.FGSM]:C(defense, Treatment('MLP'))[T.MLP-PSCA]      -0.0140  0.0017 -0.0174 -0.0106  0.0000
+C(method, Treatment('PSCA'))[T.PGD]:C(defense, Treatment('MLP'))[T.MLP-PSCA]       -0.0308  0.0016 -0.0340 -0.0277  0.0000
+leps                                                                                0.0762  0.0009  0.0744  0.0779  0.0000
+leps:C(method, Treatment('PSCA'))[T.FGSM]                                           0.1260  0.0017  0.1226  0.1293  0.0000
+leps:C(method, Treatment('PSCA'))[T.PGD]                                            0.1440  0.0017  0.1407  0.1474  0.0000
+leps:C(defense, Treatment('MLP'))[T.MLP-FGSM]                                      -0.0249  0.0007 -0.0262 -0.0235  0.0000
+leps:C(defense, Treatment('MLP'))[T.MLP-PSCA]                                      -0.0053  0.0005 -0.0063 -0.0043  0.0000
+leps:C(method, Treatment('PSCA'))[T.FGSM]:C(defense, Treatment('MLP'))[T.MLP-FGSM] -0.1778  0.0013 -0.1804 -0.1752  0.0000
+leps:C(method, Treatment('PSCA'))[T.PGD]:C(defense, Treatment('MLP'))[T.MLP-FGSM]  -0.0498  0.0017 -0.0532 -0.0464  0.0000
+leps:C(method, Treatment('PSCA'))[T.FGSM]:C(defense, Treatment('MLP'))[T.MLP-PSCA]  0.0235  0.0010  0.0216  0.0254  0.0000
+leps:C(method, Treatment('PSCA'))[T.PGD]:C(defense, Treatment('MLP'))[T.MLP-PSCA]   0.0108  0.0007  0.0094  0.0122  0.0000
+LOFO done
+           DDoS    DoS  Mirai  Recon  Spoofing    Web  BruteForce
+LR        0.711  0.898  0.988  0.336     0.117  0.070       0.083
+DT        0.949  0.982  0.993  0.323     0.182  0.156       0.210
+RF        0.933  0.991  0.997  0.357     0.208  0.156       0.249
+MLP       0.881  0.956  0.995  0.362     0.166  0.197       0.214
+MLP-FGSM  0.917  0.957  0.993  0.360     0.202  0.166       0.186
+MLP-PSCA  0.895  0.970  0.994  0.365     0.180  0.202       0.178
+selective done
+LR {'clean': (0.316, 0.253, 0.927), 'PSCA_mc': (0.491, 0.317, 0.825), 'PSCA_conf': (0.496, 0.36, 0.85), 'LOFO': (0.543, 0.481, 0.922), 'LOFO+PSCA': (0.698, 0.628, 0.911)}
+DT {'clean': (0.184, 0.114, 0.918), 'PSCA_mc': (0.332, 0.195, 0.859), 'PSCA_conf': (0.469, 0.329, 0.832), 'LOFO': (0.458, 0.407, 0.905), 'LOFO+PSCA': (0.651, 0.567, 0.882)}
+RF {'clean': (0.229, 0.149, 0.914), 'PSCA_mc': (0.501, 0.239, 0.742), 'PSCA_conf': (0.532, 0.324, 0.784), 'LOFO': (0.444, 0.406, 0.919), 'LOFO+PSCA': (0.589, 0.517, 0.896)}
+MLP {'clean': (0.219, 0.135, 0.905), 'PSCA_mc': (0.44, 0.184, 0.765), 'PSCA_conf': (0.44, 0.279, 0.824), 'LOFO': (0.461, 0.391, 0.902), 'LOFO+PSCA': (0.677, 0.592, 0.88)}
+MLP-FGSM {'clean': (0.224, 0.141, 0.907), 'PSCA_mc': (0.373, 0.172, 0.812), 'PSCA_conf': (0.373, 0.218, 0.841), 'LOFO': (0.46, 0.398, 0.904), 'LOFO+PSCA': (0.61, 0.511, 0.884)}
+MLP-PSCA {'clean': (0.221, 0.137, 0.905), 'PSCA_mc': (0.421, 0.181, 0.778), 'PSCA_conf': (0.421, 0.271, 0.834), 'LOFO': (0.459, 0.395, 0.904), 'LOFO+PSCA': (0.666, 0.579, 0.882)}
+{'LR': (0.481, 'LOFO', True, True), 'DT': (0.407, 'LOFO', True, True), 'RF': (0.406, 'LOFO', True, True), 'MLP': (0.391, 'LOFO', True, True), 'MLP-FGSM': (0.398, 'LOFO', False, True), 'MLP-PSCA': (0.395, 'LOFO', True, True)}
+sensitivity done
+                               recall     fpr  macro_f1  bal_acc   auroc   auprc     mcc
+random_split_dup_retained LR   0.7529  0.0086    0.8291   0.8722  0.9336  0.9692  0.7043
+                          DT   0.8429  0.0094    0.8873   0.9168  0.9675  0.9840  0.7947
+                          RF   0.8052  0.0078    0.8632   0.8987  0.9625  0.9817  0.7565
+                          MLP  0.8196  0.0091    0.8720   0.9052  0.9667  0.9846  0.7701
+group_dup_retained        LR   0.7127  0.0075    0.7995   0.8526  0.9317  0.9685  0.6644
+                          DT   0.8344  0.0096    0.8787   0.9124  0.9648  0.9832  0.7807
+                          RF   0.7939  0.0093    0.8518   0.8923  0.9606  0.9817  0.7385
+                          MLP  0.8039  0.0104    0.8580   0.8967  0.9632  0.9838  0.7477
+group_dup_removed         LR   0.6953  0.0085    0.7971   0.8434  0.9247  0.9635  0.6591
+                          DT   0.8135  0.0087    0.8718   0.9024  0.9603  0.9791  0.7701
+                          RF   0.7698  0.0086    0.8440   0.8806  0.9557  0.9777  0.7270
+                          MLP  0.7858  0.0101    0.8536   0.8878  0.9595  0.9806  0.7408
+group_leak_panel          LR   0.7519  0.0080    0.8341   0.8720  0.9387  0.9710  0.7121
+                          DT   0.8243  0.0085    0.8798   0.9079  0.9649  0.9817  0.7827
+                          RF   0.7978  0.0064    0.8637   0.8957  0.9600  0.9789  0.7579
+                          MLP  0.7932  0.0096    0.8595   0.8918  0.9607  0.9808  0.7502
+group_log_scaling         LR   0.7284  0.0083    0.8193   0.8601  0.9310  0.9667  0.6903
+                          MLP  0.8030  0.0099    0.8657   0.8966  0.9646  0.9828  0.7598
+primary                   LR   0.6843  0.0072    0.7919   0.8385  0.9244  0.9615  0.6535
+class_weighted            LR   0.6677  0.0078    0.7813   0.8299  0.9262  0.9627  0.6381
+natural_prevalence        LR   0.8988  0.0072    0.7171   0.9458  0.9890  0.9996  0.5432
+fpr5_threshold            LR   0.7674  0.0373    0.8327   0.8651     NaN     NaN  0.6988
+f1_threshold              LR   0.8134  0.0898    0.8411   0.8618     NaN     NaN  0.6974
+primary                   DT   0.8163  0.0096    0.8742   0.9033  0.9606  0.9792  0.7734
+class_weighted            DT   0.8148  0.0090    0.8735   0.9029  0.9590  0.9780  0.7725
+natural_prevalence        DT   0.9747  0.0096    0.8524   0.9825  0.9949  0.9998  0.7381
+fpr5_threshold            DT   0.8531  0.0382    0.8868   0.9074     NaN     NaN  0.7866
+f1_threshold              DT   0.8667  0.0525    0.8899   0.9071     NaN     NaN  0.7890
+primary                   RF   0.7712  0.0093    0.8458   0.8809  0.9558  0.9772  0.7292
+class_weighted            RF   0.7792  0.0089    0.8510   0.8852  0.9550  0.9761  0.7373
+natural_prevalence        RF   0.9672  0.0093    0.8210   0.9789  0.9954  0.9998  0.6884
+fpr5_threshold            RF   0.8217  0.0353    0.8678   0.8932     NaN     NaN  0.7557
+f1_threshold              RF   0.8522  0.0737    0.8722   0.8893     NaN     NaN  0.7554
+primary                   MLP  0.7810  0.0101    0.8517   0.8855  0.9587  0.9797  0.7379
+class_weighted            MLP  0.7839  0.0097    0.8536   0.8871  0.9590  0.9800  0.7410
+natural_prevalence        MLP  0.9745  0.0101    0.8457   0.9822  0.9953  0.9999  0.7261
+fpr5_threshold            MLP  0.8300  0.0417    0.8705   0.8941     NaN     NaN  0.7584
+f1_threshold              MLP  0.8629  0.0811    0.8760   0.8909     NaN     NaN  0.7603
+multiclass {'LR': 0.4886, 'DT': 0.6299, 'RF': 0.525, 'MLP': 0.6247}
+spearman 0.25739710789766407 -0.08297919928427644 0.5274356103023515
+results saved

@@ -1,0 +1,32 @@
+[s0     22s] panel 27 sizes {'tr': 680773, 'cf': 111583, 'vs': 97989, 'te': 252058} dropped cross-partition duplicates 39968
+[s0     22s] HP {'LR': {'C': 10, 'class_weight': {0: 5, 1: 1}}, 'DT': {'max_depth': 12, 'min_samples_leaf': 10, 'ccp_alpha': 4.302649462132613e-06}, 'RF': {'n_estimators': 100, 'max_depth': 6, 'max_features': 0.5}, 'MLP': {'hidden': [64, 32], 'dropout': 0.1, 'wd': 1e-05}}
+[s0    207s] std models fitted
+[s0    269s] FGSM-AT fitted
+[s0    499s] PSCA-AT fitted
+[s0    632s] class-weighted variants fitted
+[s0    633s] LR        cal=isotonic t=0.9157 recall=0.5629 fpr=0.0023 F1=0.7153 size=0.001MB train=9s
+[s0    633s] DT        cal=platt    t=0.7793 recall=0.8159 fpr=0.0067 F1=0.8740 size=0.078MB train=13s
+[s0    636s] RF        cal=isotonic t=0.6573 recall=0.7529 fpr=0.0054 F1=0.8344 size=0.882MB train=109s
+[s0    637s] MLP       cal=platt    t=0.7285 recall=0.7596 fpr=0.0087 F1=0.8374 size=0.018MB train=54s
+[s0    637s] MLP-FGSM  cal=platt    t=0.7161 recall=0.7637 fpr=0.0092 F1=0.8398 size=0.018MB train=62s
+[s0    638s] MLP-PSCA  cal=platt    t=0.7185 recall=0.7664 fpr=0.0093 F1=0.8415 size=0.018MB train=230s
+[s0    638s] LR-bal    cal=isotonic t=0.8747 recall=0.5767 fpr=0.0045 F1=0.7234 size=0.001MB train=7s
+[s0    638s] DT-bal    cal=platt    t=0.8042 recall=0.8135 fpr=0.0070 F1=0.8723 size=0.070MB train=13s
+[s0    641s] RF-bal    cal=isotonic t=0.6154 recall=0.7791 fpr=0.0062 F1=0.8507 size=0.854MB train=64s
+[s0    642s] MLP-bal   cal=platt    t=0.7163 recall=0.7655 fpr=0.0083 F1=0.8413 size=0.018MB train=50s
+[s0    644s] LR        latency b1 0.299 ms (p95 0.396) b128 0.364 ms  model-only 0.116
+[s0    646s] DT        latency b1 0.382 ms (p95 0.486) b128 0.517 ms  model-only 0.146
+[s0    656s] RF        latency b1 0.504 ms (p95 0.618) b128 4.532 ms  model-only 0.305
+[s0    659s] MLP       latency b1 0.422 ms (p95 0.654) b128 0.793 ms  model-only 0.291
+[s0    663s] MLP-FGSM  latency b1 0.508 ms (p95 0.878) b128 0.767 ms  model-only 0.211
+[s0    666s] MLP-PSCA  latency b1 0.509 ms (p95 0.934) b128 0.649 ms  model-only 0.189
+[s0    689s] MLP FGSM/PGD done
+[s0   1344s] MLP PSCA done {(0.01, 1): 0.322, (0.05, 4): 0.422, (0.1, 8): 0.502}
+[s0   1354s] MLP-FGSM FGSM/PGD done
+[s0   2026s] MLP-FGSM PSCA done {(0.01, 1): 0.32, (0.05, 4): 0.38, (0.1, 8): 0.485}
+[s0   2035s] MLP-PSCA FGSM/PGD done
+[s0   2702s] MLP-PSCA PSCA done {(0.01, 1): 0.317, (0.05, 4): 0.383, (0.1, 8): 0.511}
+[s0   2816s] LR coordinate-search PSCA done 0.591
+[s0   2884s] DT coordinate-search PSCA done 0.405
+[s0   3068s] RF coordinate-search PSCA done 0.792
+[s0   3069s] saved
