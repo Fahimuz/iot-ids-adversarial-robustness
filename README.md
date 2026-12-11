@@ -1,8 +1,8 @@
 # Protocol-Constrained Adversarial Robustness, Unseen-Attack Generalization, and Risk-Controlled Abstention for Lightweight IoT Intrusion Detection
 
-**Authors:** Fahimuzzaman (Minnesota State University, Mankato) · FNU Nahiduzzaman (University of Minnesota, Twin Cities)
-**Status:** Manuscript in preparation (not yet peer reviewed)
-**Dataset:** [CICIoT2023](https://www.unb.ca/cic/datasets/iotdataset-2023.html) (Canadian Institute for Cybersecurity)
+- **Authors:** Fahimuzzaman (Minnesota State University, Mankato) · FNU Nahiduzzaman (University of Minnesota, Twin Cities)
+- **Status:** Manuscript in preparation (not yet peer reviewed)
+- **Dataset:** [CICIoT2023](https://www.unb.ca/cic/datasets/iotdataset-2023.html) (Canadian Institute for Cybersecurity)
 
 📄 **Read the paper:** [paper/manuscript.pdf](paper/manuscript.pdf)
 
