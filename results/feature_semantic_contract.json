@@ -1,0 +1,300 @@
+{
+ "version": "1.0-provisional (single analyst; independent dual expert review pending)",
+ "base_features": [
+  "Header_Length",
+  "Time_To_Live",
+  "IAT",
+  "Min",
+  "Max",
+  "AVG",
+  "Std",
+  "psh_flag_number",
+  "ack_flag_number"
+ ],
+ "derived": [
+  "Rate",
+  "Tot size",
+  "Variance"
+ ],
+ "features": {
+  "Header_Length": {
+   "cls": "mutable_continuous",
+   "unit": "bytes (window mean)",
+   "lo": "original",
+   "hi": 60,
+   "direction": 1,
+   "weight": 2.0,
+   "note": "IP/TCP options can only add header bytes",
+   "in_model_panel": true
+  },
+  "Protocol Type": {
+   "cls": "immutable",
+   "unit": "IANA protocol number",
+   "note": "defines the attack transport",
+   "in_model_panel": true
+  },
+  "Time_To_Live": {
+   "cls": "mutable_continuous",
+   "unit": "hops (window mean)",
+   "lo": 1,
+   "hi": 255,
+   "direction": 0,
+   "weight": 1.0,
+   "note": "initial TTL is sender-controlled; immutable when no IP header (TTL = 0)",
+   "in_model_panel": true
+  },
+  "Rate": {
+   "cls": "derived",
+   "unit": "packets/s",
+   "parents": [
+    "IAT"
+   ],
+   "repair": "Rate' = Rate * IAT / IAT' (uniform time dilation)",
+   "in_model_panel": true
+  },
+  "fin_flag_number": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "attack-defining TCP flag",
+   "in_model_panel": true
+  },
+  "syn_flag_number": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "attack-defining TCP flag",
+   "in_model_panel": true
+  },
+  "rst_flag_number": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "attack-defining TCP flag",
+   "in_model_panel": true
+  },
+  "psh_flag_number": {
+   "cls": "mutable_count",
+   "unit": "packets with PSH / window size",
+   "lo": 0,
+   "hi": "TCP packets in window",
+   "direction": 0,
+   "weight": 3.0,
+   "note": "integer packet count; fraction recomputed as count / window size",
+   "in_model_panel": true
+  },
+  "ack_flag_number": {
+   "cls": "mutable_count",
+   "unit": "packets with ACK / window size",
+   "lo": 0,
+   "hi": "TCP packets in window",
+   "direction": 0,
+   "weight": 3.0,
+   "note": "integer packet count; fraction recomputed as count / window size",
+   "in_model_panel": true
+  },
+  "Min": {
+   "cls": "mutable_continuous",
+   "unit": "bytes",
+   "lo": "original",
+   "hi": "AVG'",
+   "direction": 1,
+   "weight": 1.5,
+   "note": "payload padding only",
+   "in_model_panel": true
+  },
+  "Max": {
+   "cls": "mutable_continuous",
+   "unit": "bytes",
+   "lo": "original",
+   "hi": "training maximum",
+   "direction": 1,
+   "weight": 1.5,
+   "note": "payload padding only",
+   "in_model_panel": true
+  },
+  "AVG": {
+   "cls": "mutable_continuous",
+   "unit": "bytes",
+   "lo": "original",
+   "hi": "Max'",
+   "direction": 1,
+   "weight": 1.5,
+   "note": "payload padding only",
+   "in_model_panel": true
+  },
+  "Std": {
+   "cls": "mutable_continuous",
+   "unit": "bytes",
+   "lo": 0,
+   "hi": "Bhatia-Davis bound sqrt((Max'-AVG')(AVG'-Min') n/(n-1))",
+   "direction": 0,
+   "weight": 2.0,
+   "note": "must remain attainable given Min', AVG', Max'",
+   "in_model_panel": true
+  },
+  "Tot size": {
+   "cls": "derived",
+   "unit": "bytes",
+   "parents": [
+    "AVG"
+   ],
+   "repair": "Tot size' = AVG'",
+   "in_model_panel": true
+  },
+  "IAT": {
+   "cls": "mutable_continuous",
+   "unit": "seconds (window mean)",
+   "lo": "0.5 x original",
+   "hi": "2 x original",
+   "direction": 0,
+   "weight": 1.0,
+   "note": "send timing is attacker-controlled; bounded to preserve attack intensity; immutable when IAT = 0",
+   "in_model_panel": true
+  },
+  "Variance": {
+   "cls": "derived",
+   "unit": "bytes^2",
+   "parents": [
+    "Std"
+   ],
+   "repair": "Variance' = Std'^2",
+   "in_model_panel": true
+  },
+  "HTTP": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": true
+  },
+  "HTTPS": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": true
+  },
+  "DNS": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": true
+  },
+  "Telnet": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": false
+  },
+  "SMTP": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": false
+  },
+  "SSH": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": true
+  },
+  "IRC": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": false
+  },
+  "TCP": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": true
+  },
+  "UDP": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": true
+  },
+  "DHCP": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": true
+  },
+  "ARP": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": true
+  },
+  "ICMP": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": true
+  },
+  "IGMP": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": false
+  },
+  "IPv": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": true
+  },
+  "LLC": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": true
+  },
+  "ece_flag_number": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": false
+  },
+  "cwr_flag_number": {
+   "cls": "immutable",
+   "unit": "fraction of packets",
+   "note": "protocol/application context of the attack",
+   "in_model_panel": false
+  },
+  "Number": {
+   "cls": "excluded_leakage",
+   "unit": "-",
+   "note": "encodes the capture-processing window size (10 vs 100 packets)",
+   "in_model_panel": false
+  },
+  "Tot sum": {
+   "cls": "excluded_leakage",
+   "unit": "-",
+   "note": "encodes the capture-processing window size (10 vs 100 packets)",
+   "in_model_panel": false
+  },
+  "ack_count": {
+   "cls": "excluded_leakage",
+   "unit": "-",
+   "note": "encodes the capture-processing window size (10 vs 100 packets)",
+   "in_model_panel": false
+  },
+  "syn_count": {
+   "cls": "excluded_leakage",
+   "unit": "-",
+   "note": "encodes the capture-processing window size (10 vs 100 packets)",
+   "in_model_panel": false
+  },
+  "fin_count": {
+   "cls": "excluded_leakage",
+   "unit": "-",
+   "note": "encodes the capture-processing window size (10 vs 100 packets)",
+   "in_model_panel": false
+  },
+  "rst_count": {
+   "cls": "excluded_leakage",
+   "unit": "-",
+   "note": "encodes the capture-processing window size (10 vs 100 packets)",
+   "in_model_panel": false
+  }
+ }
+}
